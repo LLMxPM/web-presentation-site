@@ -121,7 +121,20 @@ Git LFS 只优化后续提交，已经进入历史的二进制对象仍会保留
 | `SOURCE_REPO` | `LLMxPM/Web-Presentation` | GitHub Actions 拉取的源仓库 |
 | `SOURCE_REF` | `main` | GitHub Actions 拉取的源分支 |
 | `SITE_BASE` | `/web-presentation-site/` | 站点 base；GitHub Pages 用子路径，腾讯云根路径部署时设为 `/` |
+| `ICP_BEIAN` | 空 | 工信部备案号，如 `粤ICP备00000000号-1`；留空则页脚不显示该项 |
+| `ICP_BEIAN_HREF` | `https://beian.miit.gov.cn/` | 工信部备案号跳转地址 |
+| `PSB_BEIAN` | 空 | 公安备案号，如 `京公网安备 11010502030123号`；留空则页脚不显示该项 |
+| `PSB_BEIAN_HREF` | 按备案号自动生成 | 公安备案号跳转地址，缺省取号码中的数字拼成 `beian.mps.gov.cn` 查询链接 |
+| `PSB_BEIAN_ICON` | `/beian-psb.png`（内置） | 公安备案徽标地址，站内 `/` 开头的路径会自动拼上站点 base；填 `off` 则只显示文字 |
 | `MANAGE_PORT` | `4173` | 本地案例管理服务端口 |
+
+备案信息只在腾讯云流水线（`.github/workflows/tencent.yml`）注入，取值来自仓库 Settings → Secrets and variables → Actions → Variables；GitHub Pages 为境外托管，不展示备案号。公安备案徽标取自公安部备案系统的官方警徽图标（20×20 PNG），已内置在 `site/public/beian-psb.png`，不配置 `PSB_BEIAN_ICON` 时直接使用。本地预览可用同样方式设置，例如：
+
+```powershell
+$env:ICP_BEIAN = '粤ICP备00000000号-1'
+$env:PSB_BEIAN = '京公网安备 11010502030123号'
+pnpm run dev
+```
 
 ## 发布
 

@@ -1398,7 +1398,7 @@
 
 }
 
-/* 站点页脚：版权与备案号排在同一行，窄屏自动换行。 */
+/* 站点页脚：版权与工信部、公安备案排在同一行，窄屏自动换行。 */
 .site-footer {
   display: flex;
   flex-wrap: wrap;
@@ -1420,4 +1420,18 @@
 
 .site-footer-beian:hover {
   color: var(--vp-c-brand-1);
+}
+
+/* 公安备案：徽标与备案号横向对齐，徽标尺寸略大于字号以保证警徽可辨。 */
+.site-footer-psb {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-footer-psb-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
 }

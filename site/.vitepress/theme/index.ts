@@ -13,7 +13,7 @@ import './showcase.css';
 
 export default {
   extends: DefaultTheme,
-  /** 复用默认 Layout，并在全站底部插槽挂载统一页脚（版权 + 备案号）。 */
+  /** 复用默认 Layout，并在全站底部插槽挂载统一页脚（版权 + 工信部备案 + 公安备案）。 */
   Layout() {
     return h(DefaultTheme.Layout, null, {
       'layout-bottom': () => h(SiteFooter),
