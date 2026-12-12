@@ -10,6 +10,13 @@ import { randomUUID } from 'node:crypto';
 import { pathExists, siteRoot, toPosix } from './site-utils.mjs';
 import { readZipEntries, extractZipEntries } from './zip-reader.mjs';
 import {
+  SUPPORTED_SOURCE_SCHEMA_VERSIONS,
+  TARGET_TEMPLATE_SCHEMA_VERSION,
+  stripSingleRootDirectory,
+  upgradeExtractedTemplateToV5,
+} from './template-schema-upgrade.mjs';
+import { writeTemplateZip } from './template-zip-writer.mjs';
+import {
   buildTemplateFields,
   isSupportedCoverExtension,
   resolveCoverSource,
@@ -42,7 +49,7 @@ const requiredTemplateFiles = [
   'project/routes.json',
 ];
 const expectedPackageType = 'web-presentation-project-template';
-const supportedSchemaVersions = ['1', '2'];
+const supportedSchemaVersions = SUPPORTED_SOURCE_SCHEMA_VERSIONS;
 
 /**
  * 暂存模板 ZIP：解压到临时目录并解析展示数据，等待用户确认。
@@ -70,16 +77,25 @@ export async function stageTemplateImport({ zipBuffer, fileName }) {
     const coverSource = resolveCoverSource(snapshot.screenshots);
 
     if (!coverSource) {
-      throw new Error('模板包中没有可用截图，无法生成站点主图。');
+      throw new Error('模板包中没有可用封面截图，无法生成站点主图。请在导出项目时将截图模式设为「仅封面」或「全部页面」后重新导出。');
     }
 
     const parsed = buildTemplateFields(snapshot);
+    const sourceSchemaVersion = Number(snapshot.manifest.schema_version);
+    const needsSchemaUpgrade = sourceSchemaVersion < TARGET_TEMPLATE_SCHEMA_VERSION;
+    const warnings = needsSchemaUpgrade
+      ? [`检测到旧版模板包（schema v${sourceSchemaVersion}），确认导入时将自动升级为 v${TARGET_TEMPLATE_SCHEMA_VERSION} 以兼容当前主应用。`]
+      : [];
+
     await fs.writeFile(path.join(stagingDirectory, 'upload.zip'), zipBuffer);
     await fs.writeFile(path.join(stagingDirectory, 'meta.json'), JSON.stringify({
       kind: 'template',
       fileName,
       coverSource,
       parsed,
+      sourceSchemaVersion,
+      needsSchemaUpgrade,
+      warnings,
       fileCount: written.length,
       totalBytes: written.reduce((total, item) => total + item.size, 0),
     }, null, 2), 'utf8');
@@ -88,6 +104,9 @@ export async function stageTemplateImport({ zipBuffer, fileName }) {
       token,
       parsed,
       coverSource,
+      schemaVersion: sourceSchemaVersion,
+      needsSchemaUpgrade,
+      warnings,
       files: summarizeFiles(written),
       fileCount: written.length,
       totalBytes: written.reduce((total, item) => total + item.size, 0),
@@ -131,7 +150,13 @@ export async function commitTemplateImport({ token, slug, fields }) {
 
   await fs.mkdir(publicDirectory, { recursive: true });
   const coverResult = await writeCoverFromSource({ sourcePath: coverSourcePath, publicDirectory });
-  await fs.copyFile(path.join(stagingDirectory, 'upload.zip'), path.join(publicDirectory, templatePackageFileName));
+  const targetZipPath = path.join(publicDirectory, templatePackageFileName);
+  if (meta.needsSchemaUpgrade) {
+    await upgradeExtractedTemplateToV5(extractedDirectory);
+    await writeTemplateZip(extractedDirectory, targetZipPath);
+  } else {
+    await fs.copyFile(path.join(stagingDirectory, 'upload.zip'), targetZipPath);
+  }
 
   const now = new Date().toISOString();
   const record = {
@@ -392,26 +417,7 @@ function checkBuildReferences(entries) {
   return warnings;
 }
 
-/** 解压后如果所有条目都被同一个顶层目录包裹，去掉该层，兼容「压缩整个文件夹」。 */
-function stripSingleRootDirectory(entries) {
-  const fileEntries = entries.filter((entry) => !entry.isDirectory && entry.name.includes('/'));
-  if (fileEntries.length === 0) {
-    return entries;
-  }
-
-  const firstSegment = fileEntries[0].name.split('/')[0];
-  const allWrapped = entries.every((entry) => entry.name === firstSegment || entry.name.startsWith(`${firstSegment}/`));
-  if (!allWrapped) {
-    return entries;
-  }
-
-  return entries
-    .map((entry) => ({
-      ...entry,
-      name: entry.name === firstSegment ? '' : entry.name.slice(firstSegment.length + 1),
-    }))
-    .filter((entry) => entry.name);
-}
+/** 模板目录结构沿用 template-schema-upgrade.mjs 中的顶层单目录剥离规则。 */
 
 /** 读取目录内 JSON 对象，错误信息带相对路径。 */
 async function readJsonObject(directory, relativePath) {

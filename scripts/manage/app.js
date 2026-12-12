@@ -1045,6 +1045,15 @@ function renderTemplateStage(staged, fileName) {
   }
   dom.templateStage.append(summary);
 
+  if (Array.isArray(staged.warnings) && staged.warnings.length > 0) {
+    for (const message of staged.warnings) {
+      const notice = document.createElement('div');
+      notice.className = 'callout callout-warn';
+      notice.textContent = message;
+      dom.templateStage.append(notice);
+    }
+  }
+
   const files = document.createElement('details');
   files.className = 'stage-files';
   const filesSummary = document.createElement('summary');

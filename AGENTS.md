@@ -82,7 +82,7 @@ pnpm run manage:showcases
   * `project/project.json`
   * `project/routes.json`
 * 解析结果写入 `showcase.json` 的 `meta` 字段；重新导入会重写整条记录：标题、摘要、分类以导入表单为准，标签、精选、隐藏与排序沿用旧记录。
-* 下载包保存的是导入时的原始 ZIP，构建期不再重新压缩；要换模板内容需重新导入，导入会同时替换下载包、主图与 `showcase.json`。
+* 下载包在源包已是 schema v5 时直接保存原始 ZIP，不重新压缩；导入旧版（schema v1-v4）模板包时会在导入期自动升级为 schema v5 后再写入。要换模板内容需重新导入，导入会同时替换下载包、主图与 `showcase.json`。
 * 主图只保留一张，命名 `cover.<ext>`；构建产物入口固定为 `previews/<slug>/index.html`。
 * 分类与标签都使用 `site/showcases/taxonomy.json` 的词表：分类是 `categories` 平铺列表（单选，兜底值为「未分类」），标签是 `tagGroups` 分组列表（多选）；管理页只提供点选与新增，避免同义分类或标签发散。
 * 词表只约束录入口径，不校验历史数据：`showcase.json` 里出现词表外的分类或标签时，管理页会把它作为额外选项展示，构建期照常输出。
