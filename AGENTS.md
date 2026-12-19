@@ -13,7 +13,7 @@
 * `site/.vitepress/config.mts`：VitePress 配置，包含站点 base、导航、侧边栏、搜索和主题配置。
 * `site/.vitepress/theme/`：自定义 VitePress 主题扩展、Vue 组件和样式。
   * `components/`：首页、案例列表、案例卡片、案例详情等 Vue 组件。
-  * `custom.css`、`showcase.css`：站点全局样式与案例展示样式。
+  * `styles/`：模块化样式（`tokens.css` 双主题语义变量、`base.css` 公共原语、`docs.css` 文档精调、`home.css` 首页通栏样式、`showcase.css` 案例展示样式）。
 * `site/public/`：站点自有静态资源，执行同步脚本后会复制到 `site/.generated/public/`。
   * `showcases/<slug>/`：案例主图 `cover.<ext>` 与下载包 `template.wptemplate.zip`。
   * `previews/<slug>/`：构建产物，`index.html` 加 `assets/`，详情页以 iframe 内嵌。
@@ -97,7 +97,7 @@ pnpm run manage:showcases
 * 路径处理优先使用 `node:path`，面向 URL、VitePress 或 ZIP 内路径时统一转为 POSIX 分隔符。
 * 解析 Markdown、ZIP、JSON 等结构化内容时优先复用现有工具函数，不做脆弱的临时字符串拼接。
 * Vue 组件应保持展示逻辑清晰，通用卡片和页面级组件分开维护。
-* 样式改动优先放在 `custom.css` 或 `showcase.css` 的对应区域，避免无关视觉重构。
+* 样式改动优先放在 `site/.vitepress/theme/styles/` 的对应模块中，颜色统一通过 `tokens.css` 变量引用，避免无关视觉重构。
 
 ## Git 与发布约定
 

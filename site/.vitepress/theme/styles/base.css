@@ -1,0 +1,475 @@
+/**
+ * 文件功能：定义站点级排版基底、通栏容器、通用按钮/弹窗/空态原语及统一页脚样式。
+ */
+
+/* 允许自定义首页和案例页铺满视口，同时避免横向溢出。 */
+.VPHome {
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  overflow-x: clip;
+}
+
+.Layout .VPHome > .vp-doc.container,
+.VPHome .VPHomeContent,
+.VPHome .VPHomeContent .container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.VPHome .VPHomeContent > div {
+  padding: 0;
+}
+
+/* 隔离 VitePress .vp-doc 对自定义页面标题与链接的默认间距/色彩干扰。 */
+.site-page {
+  color: var(--site-text-1);
+  font-family: var(--site-font-sans);
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.vp-doc .site-page :is(h1, h2, h3, h4, h5, h6),
+.site-page :is(h1, h2, h3, h4, h5, h6) {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--site-text-1);
+  font-weight: 700;
+  line-height: 1.24;
+  letter-spacing: -0.02em;
+}
+
+.vp-doc .site-page p,
+.site-page p {
+  margin: 0;
+}
+
+.vp-doc .site-page a,
+.site-page a {
+  text-decoration: none;
+}
+
+/* 通栏背景带与居中内容容器 */
+.site-band {
+  position: relative;
+  width: 100%;
+  padding: var(--site-band-space) 0;
+  background: var(--site-canvas);
+}
+
+.site-band-alt {
+  background: var(--site-band-alt);
+  border-top: 1px solid var(--site-border-subtle);
+  border-bottom: 1px solid var(--site-border-subtle);
+}
+
+.site-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--site-container-width);
+  margin: 0 auto;
+  padding-inline: var(--site-container-gutter);
+}
+
+/* 统一的 Section 眉标与标题组 */
+.site-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 12px;
+  color: var(--site-brand);
+  font-family: var(--site-font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.site-eyebrow::before {
+  width: 16px;
+  height: 1.5px;
+  border-radius: var(--site-radius-pill);
+  background: currentColor;
+  opacity: 0.72;
+  content: "";
+}
+
+.site-section-head {
+  margin-bottom: clamp(24px, 3.2vw, 36px);
+}
+
+.site-section-head h2 {
+  font-size: clamp(24px, 2.8vw, 32px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.site-section-head p.site-section-desc {
+  max-width: 680px;
+  margin-top: 10px;
+  color: var(--site-text-2);
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.site-section-head-inline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+/* 通用按钮系统：使用 .vp-doc 复合选择器压过 VitePress 默认链接色，避免亮色模式下文字被染紫。 */
+.vp-doc .site-page a.site-btn,
+.vp-doc .site-page .site-btn,
+.site-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  box-sizing: border-box;
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid var(--site-border-strong);
+  border-radius: var(--site-radius-sm);
+  color: var(--site-text-1);
+  font-family: var(--site-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow-xs);
+  cursor: pointer;
+  transition:
+    border-color var(--site-duration-fast) var(--site-ease),
+    background-color var(--site-duration-fast) var(--site-ease),
+    color var(--site-duration-fast) var(--site-ease),
+    box-shadow var(--site-duration-fast) var(--site-ease),
+    transform var(--site-duration-fast) var(--site-ease);
+}
+
+.vp-doc .site-page a.site-btn:hover,
+.vp-doc .site-page .site-btn:hover,
+.site-btn:hover {
+  border-color: var(--site-brand-border);
+  color: var(--site-brand);
+  background: var(--site-surface-hover);
+  transform: translateY(-1px);
+}
+
+.site-btn:focus-visible {
+  outline: 2px solid var(--site-brand);
+  outline-offset: 2px;
+}
+
+.vp-doc .site-page a.site-btn-sm,
+.vp-doc .site-page .site-btn-sm,
+.site-btn-sm {
+  min-height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
+}
+
+.vp-doc .site-page a.site-btn-lg,
+.vp-doc .site-page .site-btn-lg,
+.site-btn-lg {
+  min-height: 44px;
+  padding: 0 22px;
+  font-size: 14.5px;
+}
+
+.vp-doc .site-page a.site-btn-primary,
+.vp-doc .site-page .site-btn-primary,
+.site-btn-primary {
+  border-color: #4f46e5;
+  color: #ffffff;
+  background: linear-gradient(180deg, #5b52f0 0%, #4f46e5 100%);
+  box-shadow: var(--site-shadow-brand), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+}
+
+.vp-doc .site-page a.site-btn-primary:hover,
+.vp-doc .site-page .site-btn-primary:hover,
+.site-btn-primary:hover {
+  border-color: #4338ca;
+  color: #ffffff;
+  background: linear-gradient(180deg, #4f46e5 0%, #4338ca 100%);
+  box-shadow: 0 10px 26px rgba(79, 70, 229, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.dark .vp-doc .site-page a.site-btn-primary,
+.dark .vp-doc .site-page .site-btn-primary,
+.dark .site-btn-primary {
+  border-color: #6366f1;
+  background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+  color: #ffffff;
+}
+
+.dark .vp-doc .site-page a.site-btn-primary:hover,
+.dark .vp-doc .site-page .site-btn-primary:hover,
+.dark .site-btn-primary:hover {
+  border-color: #818cf8;
+  background: linear-gradient(180deg, #7477f5 0%, #5b52f0 100%);
+  color: #ffffff;
+}
+
+.vp-doc .site-page a.site-btn-ghost,
+.vp-doc .site-page .site-btn-ghost,
+.site-btn-ghost {
+  border-color: transparent;
+  color: var(--site-text-2);
+  background: transparent;
+  box-shadow: none;
+}
+
+.vp-doc .site-page a.site-btn-ghost:hover,
+.vp-doc .site-page .site-btn-ghost:hover,
+.site-btn-ghost:hover {
+  border-color: transparent;
+  color: var(--site-text-1);
+  background: var(--site-surface-muted);
+  transform: none;
+}
+
+/* 通用窗口装饰顶栏三圆点 */
+.site-window-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.site-window-dots i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--site-border-strong);
+}
+
+.site-window-dots i:nth-child(1) {
+  background: #f87171;
+  opacity: 0.78;
+}
+
+.site-window-dots i:nth-child(2) {
+  background: #fbbf24;
+  opacity: 0.78;
+}
+
+.site-window-dots i:nth-child(3) {
+  background: #34d399;
+  opacity: 0.78;
+}
+
+/* 通用空状态块 */
+.site-empty {
+  padding: 36px 24px;
+  border: 1px dashed var(--site-border-strong);
+  border-radius: var(--site-radius-md);
+  color: var(--site-text-2);
+  text-align: center;
+  background: var(--site-surface);
+}
+
+.site-empty h3 {
+  margin-bottom: 8px;
+  color: var(--site-text-1);
+  font-size: 16px;
+}
+
+.site-empty p {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.site-empty code {
+  padding: 2px 6px;
+  border-radius: var(--site-radius-xs);
+  color: var(--site-brand);
+  font-family: var(--site-font-mono);
+  font-size: 13px;
+  background: var(--site-brand-soft);
+}
+
+/* 弹窗打开期间锁定页面根滚动容器，防止背景跟随滚动。 */
+html.site-modal-open,
+html.site-modal-open body {
+  overflow: hidden;
+}
+
+/* 通用弹窗（挂载于 body via Teleport），阻止滚轮事件穿透到背景文档。 */
+.site-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 24px;
+  overscroll-behavior: contain;
+}
+
+.site-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--site-backdrop);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+}
+
+.site-modal-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(860px, 100%);
+  max-height: min(760px, calc(100vh - 48px));
+  overflow: hidden;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-lg);
+  background: var(--site-surface);
+  box-shadow: var(--site-shadow-lg);
+}
+
+.site-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 22px 16px;
+  border-bottom: 1px solid var(--site-border);
+}
+
+.site-modal-header .site-eyebrow {
+  margin-bottom: 6px;
+}
+
+.site-modal-header h2 {
+  margin: 0;
+  color: var(--site-text-1);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+}
+
+.site-modal-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.site-modal-light-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-xs);
+  color: var(--site-text-2);
+  font-family: var(--site-font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  background: var(--site-surface-muted);
+  cursor: pointer;
+  transition:
+    border-color var(--site-duration-fast) var(--site-ease),
+    color var(--site-duration-fast) var(--site-ease),
+    background-color var(--site-duration-fast) var(--site-ease);
+}
+
+.site-modal-light-btn:hover {
+  border-color: var(--site-brand-border);
+  color: var(--site-brand);
+  background: var(--site-brand-soft);
+}
+
+.site-modal-accent-btn {
+  border-color: var(--site-brand-border);
+  color: var(--site-brand);
+  background: var(--site-brand-soft);
+}
+
+.site-modal-accent-btn:hover {
+  border-color: var(--site-brand);
+  color: var(--site-brand-hover);
+  background: var(--site-brand-soft-strong);
+}
+
+/* 全站统一页脚：极简发丝顶线，兼容备案项 */
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px 18px;
+  padding: 24px var(--site-container-gutter) 32px;
+  border-top: 1px solid var(--site-border-subtle);
+  background: var(--site-canvas);
+  font-family: var(--site-font-sans);
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 20px;
+  color: var(--site-text-3);
+}
+
+.site-footer-copyright {
+  letter-spacing: 0.01em;
+}
+
+.site-footer-beian {
+  color: inherit;
+  text-decoration: none;
+  transition: color var(--site-duration-fast) var(--site-ease);
+}
+
+.site-footer-beian:hover {
+  color: var(--site-brand);
+}
+
+.site-footer-psb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.site-footer-psb-icon {
+  display: block;
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+}
+
+@media (max-width: 620px) {
+  .site-modal {
+    padding: 12px;
+  }
+
+  .site-modal-panel {
+    max-height: calc(100vh - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-page *,
+  .site-page *::before,
+  .site-page *::after,
+  .site-modal * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

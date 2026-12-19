@@ -1,0 +1,137 @@
+/**
+ * 文件功能：精调 VitePress 顶栏、侧边栏、文档正文、代码块、提示框与表格的视觉质感，使其与官网和 Editor 一致。
+ */
+
+/* 顶栏：轻盈毛玻璃 + 发丝底线 */
+.VPNavBar {
+  border-bottom: 1px solid var(--site-border-subtle);
+  background-color: var(--site-nav-bg);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+.VPNavBar:not(.home) .divider-line {
+  background-color: var(--site-border-subtle);
+}
+
+.VPNavBarTitle .title {
+  gap: 10px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.VPNavBarTitle .logo {
+  height: 22px;
+  width: auto;
+  border-radius: 4px;
+}
+
+.VPNavBarMenuLink {
+  font-weight: 500;
+}
+
+.VPNavBarMenuLink.active {
+  color: var(--site-brand);
+  font-weight: 600;
+}
+
+/* 本地搜索按钮：更干净的边框与圆角 */
+.DocSearch-Button {
+  border: 1px solid var(--site-border);
+  border-radius: var(--site-radius-sm);
+  background-color: var(--site-band-alt);
+}
+
+.DocSearch-Button:hover {
+  border-color: var(--site-brand-border);
+  background-color: var(--site-surface);
+}
+
+/* 侧边栏：激活项用品牌色文字 + 柔和左指示感 */
+.VPSidebarItem.is-active > .item .link > .text {
+  color: var(--site-brand);
+  font-weight: 600;
+}
+
+.VPSidebarItem.level-0.is-active > .item > .indicator {
+  background-color: var(--site-brand);
+}
+
+/* 右侧目录大纲激活指示条 */
+.VPDocAsideOutline .outline-marker {
+  background-color: var(--site-brand);
+}
+
+/* 文档正文阅读体验：只作用于非自定义页面 */
+.vp-doc:not(.site-page) h1 {
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.vp-doc:not(.site-page) h2 {
+  border-top-color: var(--site-border-subtle);
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.vp-doc:not(.site-page) a {
+  text-underline-offset: 3px;
+}
+
+.vp-doc div[class*="language-"] {
+  border: 1px solid var(--site-border-subtle);
+  border-radius: var(--site-radius-md);
+}
+
+.vp-doc .custom-block {
+  border-radius: var(--site-radius-md);
+}
+
+.vp-doc .custom-block.tip {
+  border-color: var(--site-brand-border);
+  background-color: var(--site-brand-soft);
+}
+
+.vp-doc .custom-block.tip .custom-block-title {
+  color: var(--site-brand);
+}
+
+.vp-doc table {
+  border-collapse: collapse;
+}
+
+.vp-doc tr:nth-child(2n) {
+  background-color: var(--site-band-alt);
+}
+
+.vp-doc th,
+.vp-doc td {
+  border-color: var(--site-border);
+}
+
+.vp-doc th {
+  font-weight: 600;
+  color: var(--site-text-1);
+  background-color: var(--site-surface-muted);
+}
+
+.vp-doc :not(pre) > code {
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.vp-doc img {
+  border-radius: var(--site-radius-sm);
+}
+
+.VPDocFooter .pager-link {
+  border-radius: var(--site-radius-md);
+  border-color: var(--site-border);
+  transition:
+    border-color var(--site-duration-fast) var(--site-ease),
+    box-shadow var(--site-duration-fast) var(--site-ease);
+}
+
+.VPDocFooter .pager-link:hover {
+  border-color: var(--site-brand-border);
+  box-shadow: var(--site-shadow-xs);
+}

@@ -1,5 +1,5 @@
 /**
- * 文件功能：注册 VitePress 默认主题并加载 Web-Presentation-site 的站点样式。
+ * 文件功能：注册 VitePress 默认主题并按分层顺序加载 Web-Presentation-site 的模块化样式。
  */
 import DefaultTheme from 'vitepress/theme';
 import type { Theme } from 'vitepress';
@@ -8,8 +8,11 @@ import HomePage from './components/HomePage.vue';
 import ShowcaseDetailPage from './components/ShowcaseDetailPage.vue';
 import ShowcasesPage from './components/ShowcasesPage.vue';
 import SiteFooter from './components/SiteFooter.vue';
-import './custom.css';
-import './showcase.css';
+import './styles/tokens.css';
+import './styles/base.css';
+import './styles/docs.css';
+import './styles/home.css';
+import './styles/showcase.css';
 
 export default {
   extends: DefaultTheme,

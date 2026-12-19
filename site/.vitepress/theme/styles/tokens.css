@@ -1,0 +1,163 @@
+/**
+ * 文件功能：定义 Web-Presentation 官网的亮/暗双主题语义 Design Token 与 VitePress 变量映射。
+ * 品牌主色与主仓 Editor（editor/src/style.css）保持一致：Indigo 主色 + Violet AI 辅色 + Slate 中性阶梯。
+ */
+
+:root {
+  /* 字体栈：英文优先清晰几何无衬线，中文回退到跨平台渲染稳定的系统黑体。 */
+  --site-font-sans: "Inter", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --site-font-mono: "Cascadia Code", "JetBrains Mono", "SFMono-Regular", Consolas, ui-monospace, monospace;
+
+  /* 品牌主色（Indigo，与 Editor --ui-accent 对齐） */
+  --site-brand: #4f46e5;
+  --site-brand-hover: #4338ca;
+  --site-brand-strong: #3730a3;
+  --site-brand-soft: rgba(79, 70, 229, 0.08);
+  --site-brand-soft-strong: rgba(79, 70, 229, 0.14);
+  --site-brand-border: rgba(79, 70, 229, 0.24);
+  --site-brand-ring: rgba(79, 70, 229, 0.22);
+
+  /* AI 辅色（Violet，与 Editor --ui-ai 对齐，仅作局部微强调） */
+  --site-ai: #7c3aed;
+  --site-ai-soft: rgba(124, 58, 237, 0.09);
+  --site-ai-border: rgba(124, 58, 237, 0.24);
+
+  /* 辅助状态色（克制用于“精选”徽标等小面积标识） */
+  --site-amber-text: #b45309;
+  --site-amber-soft: rgba(245, 158, 11, 0.12);
+  --site-amber-border: rgba(217, 119, 6, 0.24);
+
+  /* 表面色与文字阶梯（Slate） */
+  --site-canvas: #ffffff;
+  --site-band-alt: #f8fafc;
+  --site-surface: #ffffff;
+  --site-surface-muted: #f1f5f9;
+  --site-surface-hover: #f8fafc;
+  --site-stage-bg: #eef2f6;
+  --site-stage-dot: rgba(15, 23, 42, 0.06);
+  --site-hero-dot: rgba(15, 23, 42, 0.065);
+  --site-hero-glow-1: rgba(79, 70, 229, 0.13);
+  --site-hero-glow-2: rgba(124, 58, 237, 0.09);
+  --site-hero-glow-3: rgba(14, 165, 233, 0.08);
+  --site-border: #e2e8f0;
+  --site-border-subtle: rgba(15, 23, 42, 0.07);
+  --site-border-strong: #cbd5e1;
+  --site-text-1: #0f172a;
+  --site-text-2: #475569;
+  --site-text-3: #64748b;
+  --site-text-inverse: #f8fafc;
+
+  /* 固定深色面（代码终端、预览舞台底色，亮暗模式下保持稳定对比） */
+  --site-terminal-bg: #0b1120;
+  --site-terminal-bar: #111b2e;
+  --site-terminal-border: rgba(148, 163, 184, 0.22);
+  --site-terminal-text: #e2e8f0;
+  --site-terminal-muted: #94a3b8;
+  --site-backdrop: rgba(2, 6, 23, 0.72);
+  --site-on-brand: #ffffff;
+
+  /* 顶栏毛玻璃底色 */
+  --site-nav-bg: rgba(255, 255, 255, 0.84);
+
+  /* 圆角与尺寸规范 */
+  --site-radius-xs: 6px;
+  --site-radius-sm: 8px;
+  --site-radius-md: 12px;
+  --site-radius-lg: 16px;
+  --site-radius-xl: 20px;
+  --site-radius-pill: 999px;
+
+  --site-container-width: 1200px;
+  --site-container-gutter: clamp(20px, 4vw, 40px);
+  --site-band-space: clamp(56px, 7vw, 88px);
+
+  /* 分层阴影（亮色模式轻盈克制） */
+  --site-shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+  --site-shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.06);
+  --site-shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+  --site-shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.12);
+  --site-shadow-brand: 0 8px 22px rgba(79, 70, 229, 0.24);
+
+  /* 动效曲线与时长 */
+  --site-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --site-duration-fast: 160ms;
+  --site-duration-normal: 240ms;
+
+  /* 映射到 VitePress 默认主题变量，确保文档中心、搜索弹窗、导航与首页一致 */
+  --vp-font-family-base: var(--site-font-sans);
+  --vp-font-family-mono: var(--site-font-mono);
+  --vp-c-brand-1: var(--site-brand);
+  --vp-c-brand-2: var(--site-brand-hover);
+  --vp-c-brand-3: #6366f1;
+  --vp-c-brand-soft: var(--site-brand-soft);
+  --vp-c-bg: var(--site-canvas);
+  --vp-c-bg-alt: var(--site-band-alt);
+  --vp-c-bg-elv: var(--site-surface);
+  --vp-c-bg-soft: var(--site-band-alt);
+  --vp-c-divider: var(--site-border);
+  --vp-c-gutter: var(--site-border-subtle);
+  --vp-c-text-1: var(--site-text-1);
+  --vp-c-text-2: var(--site-text-2);
+  --vp-c-text-3: var(--site-text-3);
+  --vp-home-hero-name-color: var(--site-brand);
+  --vp-button-brand-bg: var(--site-brand);
+  --vp-button-brand-hover-bg: var(--site-brand-hover);
+  --vp-button-brand-active-bg: var(--site-brand-strong);
+  --vp-button-brand-text: #ffffff;
+  --vp-nav-bg-color: var(--site-nav-bg);
+}
+
+.dark {
+  --site-brand: #818cf8;
+  --site-brand-hover: #a5b4fc;
+  --site-brand-strong: #c7d2fe;
+  --site-brand-soft: rgba(129, 140, 248, 0.14);
+  --site-brand-soft-strong: rgba(129, 140, 248, 0.22);
+  --site-brand-border: rgba(129, 140, 248, 0.34);
+  --site-brand-ring: rgba(129, 140, 248, 0.32);
+
+  --site-ai: #a78bfa;
+  --site-ai-soft: rgba(167, 139, 250, 0.16);
+  --site-ai-border: rgba(167, 139, 250, 0.32);
+
+  --site-amber-text: #fbbf24;
+  --site-amber-soft: rgba(251, 191, 36, 0.14);
+  --site-amber-border: rgba(251, 191, 36, 0.28);
+
+  --site-canvas: #090e1a;
+  --site-band-alt: #0f172a;
+  --site-surface: #111b2e;
+  --site-surface-muted: #1e293b;
+  --site-surface-hover: #172236;
+  --site-stage-bg: #0c1322;
+  --site-stage-dot: rgba(148, 163, 184, 0.1);
+  --site-hero-dot: rgba(148, 163, 184, 0.12);
+  --site-hero-glow-1: rgba(99, 102, 241, 0.22);
+  --site-hero-glow-2: rgba(139, 92, 246, 0.16);
+  --site-hero-glow-3: rgba(14, 165, 233, 0.1);
+  --site-border: rgba(148, 163, 184, 0.18);
+  --site-border-subtle: rgba(148, 163, 184, 0.12);
+  --site-border-strong: rgba(148, 163, 184, 0.32);
+  --site-text-1: #f8fafc;
+  --site-text-2: #cbd5e1;
+  --site-text-3: #94a3b8;
+  --site-text-inverse: #0f172a;
+
+  --site-terminal-bg: #060a14;
+  --site-terminal-bar: #0c1322;
+  --site-terminal-border: rgba(148, 163, 184, 0.2);
+  --site-on-brand: #0b1120;
+  --site-nav-bg: rgba(9, 14, 26, 0.82);
+
+  --site-shadow-xs: 0 1px 2px rgba(2, 6, 23, 0.35);
+  --site-shadow-sm: 0 6px 18px rgba(2, 6, 23, 0.38);
+  --site-shadow-md: 0 16px 40px rgba(2, 6, 23, 0.48);
+  --site-shadow-lg: 0 28px 72px rgba(2, 6, 23, 0.62);
+  --site-shadow-brand: 0 10px 26px rgba(99, 102, 241, 0.32);
+
+  --vp-c-brand-3: #6366f1;
+  --vp-button-brand-bg: #6366f1;
+  --vp-button-brand-hover-bg: #4f46e5;
+  --vp-button-brand-active-bg: #4338ca;
+  --vp-button-brand-text: #ffffff;
+}

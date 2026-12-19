@@ -1,123 +1,132 @@
-<!-- 文件功能：渲染案例展示列表页，支持关键词、分类与标签筛选。 -->
+<!-- 文件功能：渲染案例展示列表页，支持关键词、分类、标签筛选及 URL 参数分享与分页。 -->
 <template>
-  <main class="site-page showcase-page" aria-label="案例展示">
-    <a class="showcase-back-link" :href="siteUrl('/')" aria-label="返回首页">
-      <span aria-hidden="true">←</span>
-      返回首页
-    </a>
+  <main class="site-page showcase-list-page" aria-label="案例展示">
+    <div class="site-container">
+      <a class="showcase-back-link" :href="siteUrl('/')" aria-label="返回首页">
+        <span aria-hidden="true">←</span>
+        返回首页
+      </a>
 
-    <section class="showcase-page-hero" aria-label="案例列表概览">
-      <div class="showcase-page-heading">
-        <p class="home-eyebrow">Showcase library</p>
-        <h1>案例列表</h1>
-        <p>平台生成的真实演示项目，支持在线预览与模板导入。</p>
-      </div>
-      <div class="showcase-stat-grid" aria-label="案例统计">
-        <article v-for="stat in statCards" :key="stat.label" class="showcase-stat">
-          <strong>{{ stat.value }}</strong>
-          <span>{{ stat.label }}</span>
-        </article>
-      </div>
-    </section>
+      <section class="showcase-page-hero" aria-label="案例列表概览">
+        <div class="showcase-page-heading">
+          <p class="site-eyebrow">Showcase library</p>
+          <h1>案例列表</h1>
+          <p class="showcase-page-desc">平台生成的真实演示项目，支持在线交互预览、导出 PPTX 与模板包导入复用。</p>
+        </div>
+        <div class="showcase-stat-grid" aria-label="案例统计">
+          <article v-for="stat in statCards" :key="stat.label" class="showcase-stat">
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          </article>
+        </div>
+      </section>
 
-    <section v-if="showcaseSummaries.length > 0" class="showcase-filter" aria-label="案例筛选">
-      <div class="showcase-filter-row">
-        <input
-          v-model="keyword"
-          class="showcase-filter-search"
-          type="search"
-          placeholder="搜索标题、摘要或标签"
-          aria-label="搜索案例"
-        >
-        <span class="showcase-filter-count">
-          {{ hasActiveFilter ? `筛选出 ${filteredShowcases.length} / ${showcaseSummaries.length}` : `共 ${showcaseSummaries.length} 个案例` }}
-        </span>
-        <button
-          v-if="hasActiveFilter"
-          type="button"
-          class="showcase-filter-reset"
-          @click="resetFilters"
-        >
-          清空筛选
-        </button>
-      </div>
-
-      <div class="showcase-filter-row showcase-filter-chips" aria-label="按分类筛选">
-        <span class="showcase-filter-label">分类</span>
-        <button
-          v-for="item in categoryOptions"
-          :key="item.name"
-          type="button"
-          class="showcase-chip"
-          :class="{ 'showcase-chip-active': category === item.name }"
-          @click="toggleCategory(item.name)"
-        >
-          {{ item.name }}
-          <span>{{ item.count }}</span>
-        </button>
-      </div>
-
-      <div v-if="tagOptions.length > 0" class="showcase-filter-row showcase-filter-chips" aria-label="按标签筛选">
-        <span class="showcase-filter-label">标签</span>
-        <button
-          v-for="item in tagOptions"
-          :key="item.tag"
-          type="button"
-          class="showcase-chip"
-          :class="{ 'showcase-chip-active': activeTags.includes(item.tag) }"
-          @click="toggleTag(item.tag)"
-        >
-          {{ item.tag }}
-          <span>{{ item.count }}</span>
-        </button>
-      </div>
-    </section>
-
-    <div v-if="filteredShowcases.length > 0" ref="resultsRef" class="showcase-results" aria-live="polite">
-      <div class="showcase-grid">
-        <ShowcaseCard v-for="showcase in pagedShowcases" :key="showcase.slug" :showcase="showcase" />
-      </div>
-
-      <nav v-if="totalPages > 1" class="showcase-pagination" aria-label="案例分页">
-        <button
-          type="button"
-          class="showcase-page-nav"
-          :disabled="currentPage === 1"
-          @click="goToPage(currentPage - 1)"
-        >
-          上一页
-        </button>
-        <div class="showcase-page-list">
+      <section v-if="showcaseSummaries.length > 0" class="showcase-filter" aria-label="案例筛选">
+        <div class="showcase-filter-row">
+          <div class="showcase-search-wrap">
+            <svg class="showcase-search-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="6" stroke="currentColor" stroke-width="1.8" />
+              <path d="m13.5 13.5 3.5 3.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+            <input
+              v-model="keyword"
+              class="showcase-filter-search"
+              type="search"
+              placeholder="搜索标题、摘要或标签"
+              aria-label="搜索案例"
+            >
+          </div>
+          <span class="showcase-filter-count">
+            {{ hasActiveFilter ? `筛选出 ${filteredShowcases.length} / ${showcaseSummaries.length}` : `共 ${showcaseSummaries.length} 个案例` }}
+          </span>
           <button
-            v-for="item in pageItems"
-            :key="item.key"
+            v-if="hasActiveFilter"
             type="button"
-            class="showcase-page-number"
-            :class="{ 'is-active': item.page === currentPage, 'is-gap': item.page === null }"
-            :disabled="item.page === null"
-            :aria-current="item.page === currentPage ? 'page' : undefined"
-            @click="item.page && goToPage(item.page)"
+            class="showcase-filter-reset"
+            @click="resetFilters"
           >
-            {{ item.label }}
+            清空筛选
           </button>
         </div>
-        <button
-          type="button"
-          class="showcase-page-nav"
-          :disabled="currentPage === totalPages"
-          @click="goToPage(currentPage + 1)"
-        >
-          下一页
-        </button>
-      </nav>
-    </div>
-    <div v-else-if="showcaseSummaries.length > 0" class="showcase-empty">
-      <h3>没有符合筛选条件的案例</h3>
-      <p>试试清空筛选，或换一个关键词。</p>
-    </div>
-    <div v-else class="showcase-empty">
-      <h3>还没有可展示的案例</h3>
-      <p>运行 <code>pnpm run manage:showcases</code> 打开本地管理页，导入模板包后即可生成案例卡片。</p>
+
+        <div class="showcase-filter-row" aria-label="按分类筛选">
+          <span class="showcase-filter-label">分类</span>
+          <button
+            v-for="item in categoryOptions"
+            :key="item.name"
+            type="button"
+            class="showcase-chip"
+            :class="{ 'showcase-chip-active': category === item.name }"
+            @click="toggleCategory(item.name)"
+          >
+            {{ item.name }}
+            <span>{{ item.count }}</span>
+          </button>
+        </div>
+
+        <div v-if="tagOptions.length > 0" class="showcase-filter-row" aria-label="按标签筛选">
+          <span class="showcase-filter-label">标签</span>
+          <button
+            v-for="item in tagOptions"
+            :key="item.tag"
+            type="button"
+            class="showcase-chip"
+            :class="{ 'showcase-chip-active': activeTags.includes(item.tag) }"
+            @click="toggleTag(item.tag)"
+          >
+            {{ item.tag }}
+            <span>{{ item.count }}</span>
+          </button>
+        </div>
+      </section>
+
+      <div v-if="filteredShowcases.length > 0" ref="resultsRef" class="showcase-results" aria-live="polite">
+        <div class="showcase-grid">
+          <ShowcaseCard v-for="showcase in pagedShowcases" :key="showcase.slug" :showcase="showcase" />
+        </div>
+
+        <nav v-if="totalPages > 1" class="showcase-pagination" aria-label="案例分页">
+          <button
+            type="button"
+            class="showcase-page-btn"
+            :disabled="currentPage === 1"
+            @click="goToPage(currentPage - 1)"
+          >
+            上一页
+          </button>
+          <div class="showcase-page-list">
+            <button
+              v-for="item in pageItems"
+              :key="item.key"
+              type="button"
+              class="showcase-page-btn"
+              :class="{ 'is-active': item.page === currentPage, 'is-gap': item.page === null }"
+              :disabled="item.page === null"
+              :aria-current="item.page === currentPage ? 'page' : undefined"
+              @click="item.page && goToPage(item.page)"
+            >
+              {{ item.label }}
+            </button>
+          </div>
+          <button
+            type="button"
+            class="showcase-page-btn"
+            :disabled="currentPage === totalPages"
+            @click="goToPage(currentPage + 1)"
+          >
+            下一页
+          </button>
+        </nav>
+      </div>
+
+      <div v-else-if="showcaseSummaries.length > 0" class="site-empty">
+        <h3>没有符合筛选条件的案例</h3>
+        <p>试试清空筛选，或换一个关键词。</p>
+      </div>
+      <div v-else class="site-empty">
+        <h3>还没有可展示的案例</h3>
+        <p>运行 <code>pnpm run manage:showcases</code> 打开本地管理页，导入模板包后即可生成案例卡片。</p>
+      </div>
     </div>
   </main>
 </template>
@@ -259,7 +268,6 @@ watch(totalPages, (total) => {
     currentPage.value = total;
   }
 });
-
 
 /** 分类为单选，再次点击同一分类时取消。 */
 function toggleCategory(key: string): void {

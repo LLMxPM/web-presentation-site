@@ -92,6 +92,7 @@ export default defineConfig({
     },
   },
   themeConfig: {
+    logo: '/favicon.svg',
     nav: generatedNav,
     sidebar: generatedSidebar,
     search: {

@@ -220,7 +220,7 @@ function renderMissingAsset(sourceRelative) {
     return `<svg xmlns="http://www.w3.org/2000/svg" width="960" height="360" viewBox="0 0 960 360" role="img" aria-label="缺失资源占位图">
   <rect width="960" height="360" fill="#f8fafc"/>
   <rect x="24" y="24" width="912" height="312" rx="8" fill="none" stroke="#94a3b8" stroke-width="2" stroke-dasharray="10 8"/>
-  <text x="480" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#0f766e">缺失资源占位图</text>
+  <text x="480" y="170" text-anchor="middle" font-family="Arial, sans-serif" font-size="28" font-weight="700" fill="#4f46e5">缺失资源占位图</text>
   <text x="480" y="212" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#475569">${escapeXml(label)}</text>
 </svg>
 `;
