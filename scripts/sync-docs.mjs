@@ -43,12 +43,27 @@ async function assertSourceShape(sourceRoot) {
   }
 }
 
+/** 判断源仓相对路径是否属于应排除发布的归档目录。 */
+function isExcludedSourceDoc(sourceRelative) {
+  return sourceRelative === 'docs/archive' || sourceRelative.startsWith('docs/archive/');
+}
+
+/** 收集允许同步到站点的源仓 Markdown 文件，自动排除 docs/archive/ 归档目录。 */
+async function collectSourceMarkdownFiles(sourceRoot) {
+  const sourceFiles = await listFiles(path.join(sourceRoot, 'docs'));
+  const markdownFiles = sourceFiles.filter((filePath) => {
+    if (!filePath.toLowerCase().endsWith('.md')) {
+      return false;
+    }
+    const sourceRelative = toPosix(path.relative(sourceRoot, filePath));
+    return !isExcludedSourceDoc(sourceRelative);
+  });
+  return [path.join(sourceRoot, 'README.md'), ...markdownFiles];
+}
+
 /** 读取源文档元数据，并将 Markdown 内容写入生成目录。 */
 async function syncMarkdownFiles(sourceRoot) {
-  const sourceFiles = await listFiles(path.join(sourceRoot, 'docs'));
-  const markdownFiles = sourceFiles.filter((filePath) => filePath.toLowerCase().endsWith('.md'));
-  const rootReadmePath = path.join(sourceRoot, 'README.md');
-  const allMarkdownFiles = [rootReadmePath, ...markdownFiles];
+  const allMarkdownFiles = await collectSourceMarkdownFiles(sourceRoot);
   const docs = [];
 
   for (const sourceFilePath of allMarkdownFiles) {
@@ -110,11 +125,7 @@ async function syncSitePublicAssets() {
 
 /** 生成缺失资源的临时占位文件，避免源仓历史断链阻断 VitePress 构建。 */
 async function writeMissingAssetPlaceholders(sourceRoot) {
-  const sourceFiles = await listFiles(path.join(sourceRoot, 'docs'));
-  const markdownFiles = [
-    path.join(sourceRoot, 'README.md'),
-    ...sourceFiles.filter((filePath) => filePath.toLowerCase().endsWith('.md')),
-  ];
+  const markdownFiles = await collectSourceMarkdownFiles(sourceRoot);
   const writtenTargets = new Set();
 
   for (const sourceFilePath of markdownFiles) {
@@ -155,11 +166,7 @@ async function writeMissingAssetPlaceholders(sourceRoot) {
 
 /** 为被引用但源仓不存在的 docs Markdown 生成临时页面，避免站点出现 404。 */
 async function writeMissingMarkdownPlaceholders(sourceRoot) {
-  const sourceFiles = await listFiles(path.join(sourceRoot, 'docs'));
-  const markdownFiles = [
-    path.join(sourceRoot, 'README.md'),
-    ...sourceFiles.filter((filePath) => filePath.toLowerCase().endsWith('.md')),
-  ];
+  const markdownFiles = await collectSourceMarkdownFiles(sourceRoot);
   const writtenTargets = new Set();
 
   for (const sourceFilePath of markdownFiles) {
@@ -180,7 +187,7 @@ async function writeMissingMarkdownPlaceholders(sourceRoot) {
       }
 
       const sourceRelative = toPosix(path.relative(sourceRoot, targetPath));
-      if (!sourceRelative.startsWith('docs/')) {
+      if (!sourceRelative.startsWith('docs/') || isExcludedSourceDoc(sourceRelative)) {
         continue;
       }
 
