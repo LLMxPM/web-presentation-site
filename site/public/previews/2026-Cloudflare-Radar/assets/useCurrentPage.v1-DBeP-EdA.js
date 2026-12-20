@@ -1,0 +1,1 @@
+import{g as e,i as t}from"./vendor-BmSGbkV2.js";import{b as n,f as r,l as i,m as a}from"./build-release-main-DEFYKsl8.js";function o(){let o=t(),s=e(()=>n(o.path)??null);return{route:o,routeInfo:s,currentPage:e(()=>a(o.path)??r(o.path)??0),totalPages:e(()=>Math.max(1,i())),title:e(()=>String(s.value?.name||o.meta?.title||o.name||``))}}export{o as t};

@@ -1,0 +1,1 @@
+function e(e){let n=null,r=[];return new ResizeObserver((i,a)=>{r=i,n===null&&(n=t(()=>{n=null,e(r,a)}))})}function t(e){return typeof window<`u`&&typeof window.requestAnimationFrame==`function`?window.requestAnimationFrame(e):window.setTimeout(()=>e(performance.now()),0)}export{e as t};
