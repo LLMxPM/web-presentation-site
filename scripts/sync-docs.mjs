@@ -43,9 +43,14 @@ async function assertSourceShape(sourceRoot) {
   }
 }
 
-/** 判断源仓相对路径是否属于应排除发布的归档目录。 */
+/** 判断源仓相对路径是否属于应排除发布的归档或内部规划目录。 */
 function isExcludedSourceDoc(sourceRelative) {
-  return sourceRelative === 'docs/archive' || sourceRelative.startsWith('docs/archive/');
+  return (
+    sourceRelative === 'docs/archive' ||
+    sourceRelative.startsWith('docs/archive/') ||
+    sourceRelative === 'docs/plans' ||
+    sourceRelative.startsWith('docs/plans/')
+  );
 }
 
 /** 收集允许同步到站点的源仓 Markdown 文件，自动排除 docs/archive/ 归档目录。 */
